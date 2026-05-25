@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Shadow Operations AI | Inteligência Stealth</title>
+    <!-- Google Fonts & FontAwesome (única dependência externa) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* ---------- RESET & VARIÁVEIS (Paleta Stealth Tech) ---------- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #08080c;        /* obsidiana preta */
+            --bg-elevated: #121216;       /* cinza grafite escuro */
+            --border-subtle: #1f1f27;
+            --text-primary: #ffffff;
+            --text-secondary: #94a3b8;
+            --accent-cyan: #00f2fe;
+            --accent-violet: #7000ff;
+            --neon-glow: 0 0 10px rgba(0, 242, 254, 0.4), 0 0 2px rgba(0, 242, 254, 0.6);
+            --card-radius: 1rem;
+            --transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* container responsivo */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* ---------- TYPOGRAPHY & UTILITIES ---------- */
+        h1, h2, h3 {
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        h1 {
+            font-size: clamp(2.8rem, 6vw, 4.8rem);
+            line-height: 1.2;
+            background: linear-gradient(135deg, #ffffff 70%, var(--accent-cyan));
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 1.2rem;
+        }
+
+        h2 {
+            font-size: clamp(2rem, 4vw, 2.8rem);
+            margin-bottom: 1.5rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .glow-text {
+            text-shadow: 0 0 8px rgba(0, 242, 254, 0.3);
+        }
+
+        /* ---------- NAVBAR (Efeito vídeo fosco + borda sutil) ---------- */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(8, 8, 12, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-subtle);
+            transition: var(--transition);
+        }
+
+        .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            padding: 1.2rem 0;
+            gap: 1rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            background: linear-gradient(120deg, #fff, var(--accent-cyan));
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            white-space: nowrap;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-weight: 500;
+            font-size: 1rem;
+            transition: var(--transition);
+            position: relative;
+            padding-bottom: 5px;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0%;
+            height: 2px;
+            background: var(--accent-cyan);
+            transition: width 0.3s ease;
+            border-radius: 2px;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-primary);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .btn-outline-glow {
+            background: transparent;
+            border: 1.5px solid var(--accent-cyan);
+            color: var(--accent-cyan);
+            padding: 0.6rem 1.5rem;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: var(--transition);
+            cursor: pointer;
+            letter-spacing: 0.3px;
+            box-shadow: 0 0 5px rgba(0, 242, 254, 0.2);
+        }
+
+        .btn-outline-glow:hover {
+            background: rgba(0, 242, 254, 0.08);
+            box-shadow: 0 0 14px rgba(0, 242, 254, 0.5);
+            transform: scale(1.02);
+        }
+
+        /* Botões principais */
+        .btn-primary {
+            background: linear-gradient(105deg, var(--accent-cyan), var(--accent-violet));
+            border: none;
+            padding: 0.9rem 2rem;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 1rem;
+            color: #08080c;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 4px 12px rgba(0, 242, 254, 0.3);
+            letter-spacing: 0.3px;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0, 242, 254, 0.4);
+            filter: brightness(1.05);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 1.5px solid var(--text-secondary);
+            padding: 0.85rem 2rem;
+            border-radius: 40px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--accent-cyan);
+            color: var(--accent-cyan);
+            box-shadow: 0 0 8px rgba(0, 242, 254, 0.3);
+            background: rgba(0, 242, 254, 0.02);
+        }
+
+        /* ---------- SEÇÃO HERO ---------- */
+        .hero {
+            padding: 4rem 0 5rem 0;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 3rem;
+        }
+
+        .hero-content {
+            flex: 1.2;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            margin: 1.5rem 0 2rem;
+            max-width: 550px;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 1.2rem;
+            flex-wrap: wrap;
+        }
+
+        /* Painel falso de interface criptografada - Glass card com dados simulados */
+        .crypto-panel {
+            flex: 1;
+            background: rgba(18, 18, 22, 0.7);
+            backdrop-filter: blur(4px);
+            border: 1px solid var(--border-subtle);
+            border-radius: 24px;
+            padding: 1.5rem;
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.5);
+            transition: var(--transition);
+        }
+
+        .crypto-panel:hover {
+            border-color: rgba(0, 242, 254, 0.4);
+            box-shadow: 0 0 18px rgba(0, 242, 254, 0.15);
+        }
+
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px dashed #2a2a35;
+            padding-bottom: 0.8rem;
+            margin-bottom: 1.2rem;
+            font-family: monospace;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+        }
+
+        .status {
+            color: #0aff9d;
+            font-weight: 600;
+        }
+
+        .log-line {
+            font-family: 'Monaco', 'Courier New', monospace;
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            padding: 0.4rem 0;
+            border-bottom: 1px solid rgba(31, 31, 39, 0.6);
+            display: flex;
+            gap: 1rem;
+        }
+
+        .log-time {
+            color: var(--accent-cyan);
+            opacity: 0.8;
+        }
+
+        .highlight-neon {
+            color: var(--accent-cyan);
+            text-shadow: 0 0 3px cyan;
+        }
+
+        .blink-cursor {
+            background: var(--accent-cyan);
+            width: 8px;
+            height: 1rem;
+            display: inline-block;
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* ---------- SEÇÃO SERVIÇOS (CSS Grid) ---------- */
+        .services {
+            padding: 5rem 0 6rem;
+        }
+
+        .section-title-center {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title-center h2 {
+            background: linear-gradient(135deg, #fff, #a0aec0);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .grid-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: var(--bg-elevated);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--card-radius);
+            padding: 2rem 1.5rem;
+            transition: var(--transition);
+            backdrop-filter: blur(2px);
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--accent-cyan);
+            box-shadow: 0 20px 30px -15px rgba(0, 242, 254, 0.2), 0 0 0 1px rgba(0, 242, 254, 0.2) inset;
+        }
+
+        .card-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(145deg, var(--accent-cyan), var(--accent-violet));
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .service-card p {
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        /* ---------- RODAPÉ ---------- */
+        footer {
+            border-top: 1px solid var(--border-subtle);
+            padding: 2rem 0 2rem;
+            margin-top: 2rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1.8rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .social-links a {
+            color: var(--text-secondary);
+            font-size: 1.3rem;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            color: var(--accent-cyan);
+            transform: translateY(-2px);
+        }
+
+        .footer-disclaimer {
+            font-size: 0.75rem;
+            color: #4a5568;
+            letter-spacing: 0.5px;
+        }
+
+        .encrypt-badge {
+            color: var(--accent-cyan);
+            font-size: 0.7rem;
+            background: rgba(0, 242, 254, 0.1);
+            display: inline-block;
+            padding: 0.2rem 1rem;
+            border-radius: 30px;
+            margin-top: 0.8rem;
+            border: 1px solid rgba(0, 242, 254, 0.3);
+        }
+
+        /* ---------- RESPONSIVIDADE (Mobile-first adaptado) ---------- */
+        @media (max-width: 950px) {
+            .navbar {
+                flex-direction: column;
+                align-items: center;
+            }
+            .nav-links {
+                gap: 1.5rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .hero {
+                flex-direction: column;
+            }
+            .hero-content {
+                text-align: center;
+            }
+            .hero-content p {
+                margin-left: auto;
+                margin-right: auto;
+            }
+            .button-group {
+                justify-content: center;
+            }
+            .grid-cards {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .container {
+                padding: 0 1.5rem;
+            }
+            .crypto-panel {
+                padding: 1rem;
+            }
+            .log-line {
+                font-size: 0.65rem;
+                flex-wrap: wrap;
+            }
+            .btn-primary, .btn-secondary, .btn-outline-glow {
+                padding: 0.7rem 1.4rem;
+                font-size: 0.85rem;
+            }
+        }
+
+        /* Animações suaves para todos os elementos interativos */
+        a, button, .service-card {
+            transition: var(--transition);
+        }
+
+        /* scroll personalizado */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f0f14;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--accent-cyan);
+            border-radius: 6px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container">
+        <div class="navbar">
+            <div class="logo">
+                <i class="fas fa-skull" style="font-size: 1.3rem; margin-right: 8px; color: #00f2fe;"></i>
+                Shadow Operations AI
+            </div>
+            <ul class="nav-links">
+                <li><a href="#hero">Início</a></li>
+                <li><a href="#services">Operações</a></li>
+                <li><a href="#">Inteligência</a></li>
+                <li><a href="#">Portal Seguro</a></li>
+            </ul>
+            <button class="btn-outline-glow" aria-label="Acessar Terminal">🔒 Acessar Terminal</button>
+        </div>
+    </div>
+</header>
+
+<main>
+    <!-- Seção Hero -->
+    <section id="hero">
+        <div class="container">
+            <div class="hero">
+                <div class="hero-content">
+                    <h1>Operando nas Sombras.<br>Arquitetando o <span class="glow-text">Futuro da IA.</span></h1>
+                    <p>Agentes autônomos de última geração, protocolos de ciberdefesa e análises stealth. Implemente IA que opera além do espectro visível — silenciosa, precisa, indestrutível.</p>
+                    <div class="button-group">
+                        <button class="btn-primary"><i class="fas fa-bolt" style="margin-right: 8px;"></i> Implantar Agora</button>
+                        <button class="btn-secondary"><i class="fas fa-eye"></i> Explorar Stack</button>
+                    </div>
+                </div>
+
+                <!-- Painel falso criptografado -->
+                <div class="crypto-panel">
+                    <div class="panel-header">
+                        <span><i class="fas fa-terminal"></i> SHADOW_TERM v.3.7</span>
+                        <span class="status"><i class="fas fa-circle" style="font-size: 0.7rem;"></i> CRIPTOGRAFADO</span>
+                    </div>
+                    <div class="log-line">
+                        <span class="log-time">[>]</span>
+                        <span>Inicializando túnel pós-quântico...</span>
+                        <span class="highlight-neon">✔ CONCLUÍDO</span>
+                    </div>
+                    <div class="log-line">
+                        <span class="log-time">[$]</span>
+                        <span>Mecanismo neural: </span>
+                        <span class="highlight-neon">ATIVO</span>
+                    </div>
+                    <div class="log-line">
+                        <span class="log-time">[~]</span>
+                        <span>Descriptografando carga útil: 0x7F3A_9C2E</span>
+                        <span> [█░░░░░░░░░] 23%</span>
+                    </div>
+                    <div class="log-line">
+                        <span class="log-time">[#]</span>
+                        <span>Handshake do nó sombra: </span>
+                        <span class="highlight-neon">ESTABELECIDO</span>
+                    </div>
+                    <div class="log-line">
+                        <span class="log-time">[AI]</span>
+                        <span>Vetor de ameaça preditiva: </span>
+                        <span style="color:#a855f7;">anulado</span>
+                    </div>
+                    <div class="log-line">
+                        <span class="log-time">⌛</span>
+                        <span>Pool de entropia quântica pronto. </span>
+                        <span class="blink-cursor"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção Serviços: Grid com 3 cards (Automação Agêntica, Ciberdefesa Neural, Análise Stealth de Dados) -->
+    <section id="services">
+        <div class="container">
+            <div class="section-title-center">
+                <h2><i class="fas fa-microchip" style="margin-right: 10px;"></i> Capacidades Essenciais</h2>
+                <p style="color: #94a3b8; max-width: 600px; margin: 0 auto;">Infraestrutura de ponta para operações invisíveis e resposta autônoma.</p>
+            </div>
+            <div class="grid-cards">
+                <!-- Card 1 -->
+                <div class="service-card">
+                    <div class="card-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h3>Automação Agêntica</h3>
+                    <p>Agentes de IA autônomos que executam fluxos de trabalho complexos, auto-otimizam em tempo real e superam restrições legadas. Orquestre operações multidomínio com coordenação sem confiança.</p>
+                </div>
+                <!-- Card 2 -->
+                <div class="service-card">
+                    <div class="card-icon">
+                        <i class="fas fa-shield-haltered"></i>
+                    </div>
+                    <h3>Ciberdefesa Neural</h3>
+                    <p>Caça a ameaças proativa com redes neurais adaptativas. Detecta anomalias em microssegundos e implanta contramedidas dinâmicas, operando na camada kernel da malha sombria.</p>
+                </div>
+                <!-- Card 3 -->
+                <div class="service-card">
+                    <div class="card-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Análise Stealth de Dados</h3>
+                    <p>Análise preditiva de dados com privacidade homomórfica. Extraia inteligência sem expor fontes – rastreamento silencioso de padrões ocultos e inteligência de sinal profundo.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="container">
+        <div class="footer-content">
+            <div class="social-links">
+                <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                <a href="#" aria-label="Discord"><i class="fab fa-discord"></i></a>
+                <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+            <div class="encrypt-badge">
+                🔒 Conexão Criptografada Estabelecida.
+            </div>
+            <div class="footer-disclaimer">
+                <span>© 2025 Shadow Operations AI — Divisão de Inteligência Encoberta. Todos os pacotes seguros.</span>
+                <span style="display: block; margin-top: 5px;">⚡ Enclave pós-quântico ativo | Nenhum log retido</span>
+            </div>
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>
